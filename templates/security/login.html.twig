@@ -1,0 +1,93 @@
+{% extends 'base_login.html.twig' %}
+
+{% block body %}
+<div class="login-container">
+    <div class="login-header">
+        <h1>VeraBelle</h1>
+        <p>Collection</p>
+    </div>
+    
+    <div class="login-body">
+        {% if error %}
+            <div class="error-message">
+                {{ error.messageKey|trans(error.messageData, 'security') }}
+            </div>
+        {% endif %}
+
+        <form method="post">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+            
+            <div class="form-group">
+                <label for="username">Username</label>
+                <div class="input-with-icon">
+                    <span class="input-icon">👤</span>
+                    <input type="text" 
+                           value="{{ last_username }}" 
+                           name="username" 
+                           id="username" 
+                           autocomplete="username" 
+                           required 
+                           autofocus
+                           placeholder="Enter your username">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="input-with-icon">
+                    <span class="input-icon">🔒</span>
+                    <input type="password" 
+                           name="password" 
+                           id="password" 
+                           autocomplete="current-password" 
+                           required
+                           placeholder="Enter your password">
+                </div>
+            </div>
+
+            <div class="remember-me">
+                <input type="checkbox" name="_remember_me" id="remember_me">
+                <label for="remember_me">Remember me</label>
+            </div>
+
+            <button type="submit" class="login-btn">
+                Sign In to Dashboard
+            </button>
+        </form>
+
+        <div class="login-footer">
+            <p>VeraBelle Collection Admin Panel © {{ "now"|date("Y") }}</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const inputs = document.querySelectorAll('input');
+        inputs.forEach(input => {
+            // Add focus effects
+            input.addEventListener('focus', function() {
+                this.style.transform = 'scale(1.02)';
+            });
+            
+            input.addEventListener('blur', function() {
+                this.style.transform = 'scale(1)';
+            });
+            
+            // Add floating label effect
+            const parent = this.parentElement;
+            if (input.value) {
+                parent.classList.add('has-value');
+            }
+            
+            input.addEventListener('input', function() {
+                if (input.value) {
+                    parent.classList.add('has-value');
+                } else {
+                    parent.classList.remove('has-value');
+                }
+            });
+        });
+    });
+</script>
+{% endblock %}
